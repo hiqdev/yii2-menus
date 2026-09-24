@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="5"
+    phpVersion="8.4"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+    xmlns="https://getpsalm.org/schema/config"
+    strictBinaryOperands="true"
+    allowStringToStandInForClass="true"
+    usePhpDocPropertiesWithoutMagicCall="true"
+    usePhpDocMethodsWithoutMagicCall="true"
+    ignoreInternalFunctionNullReturn="false"
+    findUnusedVariablesAndParams="true"
+    findUnusedPsalmSuppress="true"
+    ensureArrayStringOffsetsExist="true"
+    ensureArrayIntOffsetsExist="true"
+    ignoreInternalFunctionFalseReturn="false"
+>
+    <projectFiles>
+        <directory name="src"/>
+        <ignoreFiles>
+            <directory name="vendor"/>
+        </ignoreFiles>
+    </projectFiles>
+    <stubs>
+        <!-- The global Yii class is not autoloadable; applications require this file at bootstrap. -->
+        <file name="vendor/yiisoft/yii2/Yii.php"/>
+    </stubs>
+    <issueHandlers>
+        <!--
+          The checks enabled by ensureArray*OffsetsExist report these issue
+          types, which Psalm downgrades to non-blocking "info" by default even
+          at errorLevel 5 (the child types inherit the level of their parent
+          PossiblyUndefinedArrayOffset). Force all three to "error" so
+          undefined-array-key bugs actually fail the build.
+        -->
+        <PossiblyUndefinedStringArrayOffset errorLevel="error" />
+        <PossiblyUndefinedIntArrayOffset errorLevel="error" />
+        <PossiblyUndefinedArrayOffset errorLevel="error" />
+
+        <!--
+          This is a library: menus, widgets and the grid column are subclassed
+          and configured by consuming applications. Public properties
+          (label, url, icon, options, ...) and setters (setAdd(), setMerge(),
+          setView(), setViewPath()) are assigned from Yii configuration arrays
+          via BaseObject::__set(), and methods like widget(), render() and
+          getParent() are called by consumers. Psalm's unused-code detection
+          only sees calls inside src/, so every finding of these types is
+          public API.
+        -->
+        <UnusedClass errorLevel="suppress" />
+        <PossiblyUnusedMethod errorLevel="suppress" />
+        <PossiblyUnusedProperty errorLevel="suppress" />
+
+        <!--
+          The package supports PHP versions without the #[Override] attribute
+          and does not use it anywhere; this is a style check, not a bug.
+        -->
+        <MissingOverrideAttribute errorLevel="suppress" />
+    </issueHandlers>
+</psalm>
