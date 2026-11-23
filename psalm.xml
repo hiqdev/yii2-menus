@@ -27,7 +27,6 @@
     </stubs>
     <issueHandlers>
         <PossiblyUndefinedStringArrayOffset errorLevel="error" />
-        <PossiblyUndefinedIntArrayOffset errorLevel="error" />
         <PossiblyUndefinedArrayOffset errorLevel="error" />
         <UnusedClass errorLevel="suppress" />
         <PossiblyUnusedMethod errorLevel="suppress" />

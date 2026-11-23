@@ -121,10 +121,6 @@ class Menu extends \hiqdev\yii2\collection\BaseObject implements \yii\base\ViewC
         }
     }
 
-    /**
-     * @var array widget config used by [[run()]], must contain the widget `class`
-     * @psalm-var array{class: string, ...<array-key, mixed>}
-     */
     public $widgetConfig = [
         'class' => MenuWidget::class,
     ];
