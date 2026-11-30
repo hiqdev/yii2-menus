@@ -47,7 +47,8 @@
     },
     "require-dev": {
         "hiqdev/hidev-php": "<2.0",
-        "hiqdev/hidev-hiqdev": "<2.0"
+        "hiqdev/hidev-hiqdev": "<2.0",
+        "vimeo/psalm": "^6.14"
     },
     "autoload": {
         "psr-4": {
@@ -59,5 +60,12 @@
             "type": "composer",
             "url": "https://asset-packagist.org"
         }
-    ]
+    ],
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true,
+            "hiqdev/composer-config-plugin": true,
+            "yiisoft/composer-config-plugin": true
+        }
+    }
 }

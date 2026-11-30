@@ -106,7 +106,7 @@ class Menu extends \yii\widgets\Menu
             $class = [];
             $parentModuleUrl = isset($item['items']) ? $item : null;
             $isAccordionOpen = $this->guessModule($item, $parentModuleUrl['url'][0] ?? null);
-            if ($item['active'] || $isAccordionOpen) {
+            if (($item['active'] ?? null) || $isAccordionOpen) {
                 $class[] = $this->activeCssClass;
             }
             if ($i === 0 && $this->firstItemCssClass !== null) {
@@ -156,7 +156,7 @@ class Menu extends \yii\widgets\Menu
             '{url}' => isset($item['url']) ? Url::to($item['url']) : null,
             '{icon}' => $no_icon ? '' : sprintf('<i class="%s"></i>', static::iconClass($icon ?: $this->defaultIcon)),
             '{iconSpace}' => $no_icon ? '' : '&nbsp;',
-            '{label}' => $item['label'],
+            '{label}' => $item['label'] ?? null,
             '{arrow}' => sprintf(
                 '<span class="pull-right-container">%s %s</span>',
                 !empty($item['items']) ? '<small class="fa fa-angle-left pull-right "></small>' : '',
